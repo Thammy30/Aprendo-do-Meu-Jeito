@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade: Letras - Aprendo do Meu Jeito</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .game-container {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .letters-list, .drops-list {
+      list-style: none;
+      padding: 0;
+    }
+    .letter-item {
+      padding: 12px 20px;
+      margin-bottom: 12px;
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: grab;
+      font-size: 22px;
+      text-align: center;
+      width: 120px;
+    }
+    .drop-zone {
+      width: 180px;
+      height: 120px;
+      border: 2px dashed #bbb;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      background: #f9fafb;
+      position: relative;
+    }
+    .drop-zone.hover { border-color: #0d9488; }
+    .drop-zone.correct { background: #d1fae5; border-color:#065f46; }
+
+    .letter-on-drop {
+      position: absolute;
+      bottom: 5px;
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    #msg {
+      text-align:center;
+      font-size:22px;
+      margin-top:20px;
+      font-weight:bold;
+    }
+
+  </style>
+</head>
+
+<body>
+  <h1>Atividade: Associe a Letra à Figura</h1>
+  <p>Arraste a letra correta para o desenho correspondente.</p>
+  <a href="painel_aluno.php">Voltar ao Painel</a>
+
+  <div class="game-container">
+
+    <ul class="letters-list">
+      <li class="letter-item" draggable="true" data-letter="A">A</li>
+      <li class="letter-item" draggable="true" data-letter="B">B</li>
+      <li class="letter-item" draggable="true" data-letter="C">C</li>
+    </ul>
+
+    <ul class="drops-list">
+
+      <li class="drop-zone" data-letter="A">
+        <img src="https://cdn-icons-png.flaticon.com/512/1998/1998618.png" width="80">
+      </li>
+
+      <li class="drop-zone" data-letter="B">
+        <img src="https://cdn-icons-png.flaticon.com/512/2224/2224271.png" width="80">
+      </li>
+
+      <li class="drop-zone" data-letter="C">
+        <img src="https://cdn-icons-png.flaticon.com/512/620/620851.png" width="80">
+      </li>
+
+    </ul>
+  </div>
+
+  <p id="msg"></p>
+
+  <script src="script_letras.js"></script>
+
+</body>
+</html>

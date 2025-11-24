@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Atividade: Associe as Formas - Aprendo do Meu Jeito</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .game-container { 
+        display:flex; 
+        gap:40px; 
+        justify-content:center; 
+        margin-top:40px;
+    }
+    .shapes-list, .drops-list { 
+        list-style:none; 
+        padding:0; 
+    }
+    .shape-item { 
+        padding:12px 18px; 
+        margin-bottom:12px; 
+        background:#fff; 
+        cursor:grab; 
+        border:2px solid #ddd; 
+        border-radius:8px; 
+        font-size:20px; 
+        text-align:center; 
+        width:140px;
+    }
+    .shape-item.hide { 
+        visibility:hidden;
+    }
+    .drop-zone { 
+        width:160px; 
+        height:80px; 
+        margin-bottom:12px; 
+        border:2px dashed #bbb; 
+        display:flex; 
+        align-items:center; 
+        justify-content:center; 
+        border-radius:8px; 
+    }
+    .drop-zone.hover { 
+        border-color:#0d9488; 
+    }
+    .drop-zone.correct { 
+        background:#d1fae5; 
+        border-color:#065f46; 
+    }
+    #msg { 
+        text-align:center; 
+        font-weight:bold; 
+        margin-top:20px; 
+        font-size:20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top" style="text-align:center;">
+    <h1>Atividade: Formas</h1>
+    <p>Arraste o nome da forma até sua figura correspondente.</p>
+    <a href="painel_aluno.php">Voltar ao Painel</a>
+  </div>
+
+  <div class="game-container">
+    <ul class="shapes-list" id="shapesList">
+      <li class="shape-item" draggable="true" data-shape="circulo">Círculo</li>
+      <li class="shape-item" draggable="true" data-shape="quadrado">Quadrado</li>
+      <li class="shape-item" draggable="true" data-shape="triangulo">Triângulo</li>
+    </ul>
+
+    <ul class="drops-list" id="dropsList">
+      <li class="drop-zone" data-shape="quadrado">
+        <div style="width:60px;height:60px;border:2px solid #000;"></div>
+      </li>
+      <li class="drop-zone" data-shape="triangulo">
+        <div style="width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:60px solid #000;"></div>
+      </li>
+      <li class="drop-zone" data-shape="circulo">
+        <div style="width:60px;height:60px;border-radius:50%;border:2px solid #000;"></div>
+      </li>
+    </ul>
+  </div>
+
+  <p id="msg"></p>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const items = document.querySelectorAll(".shape-item");
+      const drops = document.querySelectorAll(".drop-zone");
+      const msg = document.getElementById("msg");
+
+      items.forEach(item => {
+        item.addEventListener("dragstart", e => {
+          e.dataTransfer.setData("text/plain", item.dataset.shape);
+          setTimeout(() => item.classList.add("hide"), 50);
+        });
+        item.addEventListener("dragend", () => item.classList.remove("hide"));
+      });
+
+      drops.forEach(drop => {
+        drop.addEventListener("dragover", e => e.preventDefault());
+        drop.addEventListener("dragenter", () => drop.classList.add("hover"));
+        drop.addEventListener("dragleave", () => drop.classList.remove("hover"));
+
+        drop.addEventListener("drop", e => {
+          e.preventDefault();
+          drop.classList.remove("hover");
+
+          const shape = e.dataTransfer.getData("text/plain");
+
+          drop.dataset.filled = shape;
+          drop.innerHTML += `<strong style="font-size:22px;">${shape}</strong>`;
+
+          checkCompletion();
+        });
+      });
+
+      function checkCompletion() {
+        let acertos = 0;
+
+        drops.forEach(d => {
+          if (d.dataset.filled === d.dataset.shape) {
+            d.classList.add("correct");
+            acertos++;
+          }
+        });
+
+        if (acertos === drops.length) {
+          msg.textContent = "Parabéns! Você concluiu a atividade! ⭐";
+
+          fetch("concluir_atividade.php", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({ atividade: "formas" })
+          })
+          .then(r => r.json())
+          .then(res => {
+            setTimeout(() => {
+              window.location.href = "painel_aluno.php";
+            }, 1500);
+          });
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

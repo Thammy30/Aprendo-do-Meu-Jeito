@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade de Cores - Aprendo do Meu Jeito</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .game-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+        }
+        .colors-list, .drops-list {
+            list-style: none;
+            padding: 0;
+        }
+        .color-item {
+            padding: 10px 20px;
+            margin-bottom: 10px;
+            background-color: #f0f0f0;
+            cursor: grab;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+        }
+        .color-item.hide {
+            display: none;
+        }
+        .drop-zone {
+            width: 150px;
+            height: 50px;
+            margin-bottom: 10px;
+            border: 2px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.3s;
+            border-radius: 5px;
+        }
+        .drop-zone.hover {
+            border-color: #0d9488;
+        }
+        .drop-zone.correct {
+            background-color: #d1fae5;
+            border-color: #065f46;
+        }
+        #msg {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #065f46;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Atividade: Associe as Cores</h1>
+    <p>Arraste o nome da cor para o quadrado da cor correspondente.</p>
+    <a href="painel_aluno.php">Voltar ao Painel</a>
+
+    <div class="game-container">
+        <ul class="colors-list">
+            <li class="color-item" draggable="true" data-color="blue">Azul</li>
+            <li class="color-item" draggable="true" data-color="red">Vermelho</li>
+            <li class="color-item" draggable="true" data-color="green">Verde</li>
+        </ul>
+
+        <ul class="drops-list">
+            <li class="drop-zone" data-color="red"></li>
+            <li class="drop-zone" data-color="green"></li>
+            <li class="drop-zone" data-color="blue"></li>
+        </ul>
+    </div>
+
+    <p id="msg"></p>
+
+    <script src="script_cores.js"></script>
+</body>
+</html>
